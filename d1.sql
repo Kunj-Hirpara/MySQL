@@ -38,26 +38,26 @@
 -- • EmployeeID must be primary key.
 -- • EmployeeName must have a default constraint value ‘ABC’.
 
-CREATE TABLE Employee (
-    EmployeeID INT NOT NULL PRIMARY KEY,
-    EmployeeName Varchar(100) NOT NULL DEFAULT 'ABC',
-    EmpSSN VARCHAR(15) NOT NULL,
-    EmpMobile VARCHAR(15) NOT NULL
-);
+-- CREATE TABLE Employee (
+--     EmployeeID INT NOT NULL PRIMARY KEY,
+--     EmployeeName Varchar(100) NOT NULL DEFAULT 'ABC',
+--     EmpSSN VARCHAR(15) NOT NULL,
+--     EmpMobile VARCHAR(15) NOT NULL
+-- );
 
-INSERT INTO Employee (EmployeeID, EmployeeName, EmpSSN, EmpMobile) VALUES
-(1, 'abc', '123-45-6789', '1234567891'),
-(2, 'def', '987-65-4321', '1234567892'),
-(3, 'ghi', '111-22-3333', '1234567893'),
-(4, 'jkl', '444-55-6666', '1234567894'),
-(5, 'mno', '777-88-9999', '1234567895'),
-(6, 'pqr', '000-11-2222', '1234567896'),
-(7, 'stu', '333-44-5555', '1234567897'),
-(8, 'vwx', '666-77-8888', '1234567898'),
-(9, 'kbc', '999-00-1111', '1234567899'),
-(10, 'xyz', '222-33-4444', '1234567890');
+-- INSERT INTO Employee (EmployeeID, EmployeeName, EmpSSN, EmpMobile) VALUES
+-- (1, 'abc', '123-45-6789', '1234567891'),
+-- (2, 'def', '987-65-4321', '1234567892'),
+-- (3, 'ghi', '111-22-3333', '1234567893'),
+-- (4, 'jkl', '444-55-6666', '1234567894'),
+-- (5, 'mno', '777-88-9999', '1234567895'),
+-- (6, 'pqr', '000-11-2222', '1234567896'),
+-- (7, 'stu', '333-44-5555', '1234567897'),
+-- (8, 'vwx', '666-77-8888', '1234567898'),
+-- (9, 'kbc', '999-00-1111', '1234567899'),
+-- (10, 'xyz', '222-33-4444', '1234567890');
 
-SELECT EmployeeName FROM Employee;
+-- SELECT EmployeeName FROM Employee;
 
 -- 3. Create table Department (DepartmentID,DepartmentName,EmpID) fields
 -- • All columns must have a constraint not null.
@@ -67,6 +67,26 @@ SELECT EmployeeName FROM Employee;
 -- • EmployeeID should be treated as foreign key.
 -- • DepartmentName must have a default constraint value ‘IT’.
 
+CREATE TABLE Department (
+    DepartmentID INT NOT NULL PRIMARY KEY,
+    DepartmentName VARCHAR(100) NOT NULL DEFAULT 'IT',
+    EmpID INT NOT NULL,
+    FOREIGN KEY (EmpID) REFERENCES Employee(EmployeeID)
+);
+
+INSERT INTO Department (DepartmentID, DepartmentName, EmpID) VALUES
+(1, 'HR', 1),
+(2, 'Finance', 2),
+(3, 'Marketing', 3),
+(4, 'Sales', 4),
+(5, 'IT', 5),
+(6, 'Operations', 6),
+(7, 'Legal', 7),
+(8, 'Research', 8),
+(9, 'Development', 9),
+(10, 'Support', 10);
+
+SELECT * FROM Department;
 
 -- 4. Create table Courses (CourseID, CourseName, SID) fields
 -- • All columns must have a constraint not null except SID.
