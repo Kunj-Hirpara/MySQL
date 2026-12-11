@@ -7,27 +7,27 @@
 -- • Email must have a default constraint value ‘abc@gmail.com’.
 -- • Apply check constraint on Age having age greater than 18.
 
-CREATE TABLE Student (
-    Id INT NOT NULL PRIMARY KEY,
-    Name VARCHAR(100) NOT NULL,
-    Email VARCHAR(100) NOT NULL DEFAULT 'abc@gmail.com',
-    Age INT NOT NULL CHECK(Age > 18),
-    MobileNo VARCHAR(15) NOT NULL
-);
+-- CREATE TABLE Student (
+--     Id INT NOT NULL PRIMARY KEY,
+--     Name VARCHAR(100) NOT NULL,
+--     Email VARCHAR(100) NOT NULL DEFAULT 'abc@gmail.com',
+--     Age INT NOT NULL CHECK(Age > 18),
+--     MobileNo VARCHAR(15) NOT NULL
+-- );
 
-INSERT INTO Student (Id, Name, Email, Age, MobileNo) VALUES
-(1, 'abc', 'abc1@gmail.com', 19, '1234567891'),
-(2, 'def', 'def@gmail.com', 20, '1234567892'),
-(3, 'ghi', 'ghi@gmail.com', 25, '1234567893'),
-(4, 'jkl', 'jkl@gmail.com', 22, '1234567894'),
-(5, 'mno', 'mno@gmail.com', 30, '1234567895'),
-(6, 'pqr', 'pqr@gmail.com', 45, '1234567896'),
-(7, 'stu', 'stu@gmail.com', 33, '1234567897'),
-(8, 'vwx', 'vwx@gmail.com', 23, '1234567898'),
-(9, 'kbc', 'kbc@gmail.com', 20, '1234567899'),
-(10, 'xyz', 'xyz@gmail.com', 21, '1234567890');
+-- INSERT INTO Student (Id, Name, Email, Age, MobileNo) VALUES
+-- (1, 'abc', 'abc1@gmail.com', 19, '1234567891'),
+-- (2, 'def', 'def@gmail.com', 20, '1234567892'),
+-- (3, 'ghi', 'ghi@gmail.com', 25, '1234567893'),
+-- (4, 'jkl', 'jkl@gmail.com', 22, '1234567894'),
+-- (5, 'mno', 'mno@gmail.com', 30, '1234567895'),
+-- (6, 'pqr', 'pqr@gmail.com', 45, '1234567896'),
+-- (7, 'stu', 'stu@gmail.com', 33, '1234567897'),
+-- (8, 'vwx', 'vwx@gmail.com', 23, '1234567898'),
+-- (9, 'kbc', 'kbc@gmail.com', 20, '1234567899'),
+-- (10, 'xyz', 'xyz@gmail.com', 21, '1234567890');
 
-SELECT Name, Age FROM Student;
+-- SELECT Name, Age FROM Student;
 
 
 -- 2. Create table Employee (EmployeeID, EmployeeName, EmpSSN, EmpMobile) fiels
@@ -38,6 +38,26 @@ SELECT Name, Age FROM Student;
 -- • EmployeeID must be primary key.
 -- • EmployeeName must have a default constraint value ‘ABC’.
 
+CREATE TABLE Employee (
+    EmployeeID INT NOT NULL PRIMARY KEY,
+    EmployeeName Varchar(100) NOT NULL DEFAULT 'ABC',
+    EmpSSN VARCHAR(15) NOT NULL,
+    EmpMobile VARCHAR(15) NOT NULL
+);
+
+INSERT INTO Employee (EmployeeID, EmployeeName, EmpSSN, EmpMobile) VALUES
+(1, 'abc', '123-45-6789', '1234567891'),
+(2, 'def', '987-65-4321', '1234567892'),
+(3, 'ghi', '111-22-3333', '1234567893'),
+(4, 'jkl', '444-55-6666', '1234567894'),
+(5, 'mno', '777-88-9999', '1234567895'),
+(6, 'pqr', '000-11-2222', '1234567896'),
+(7, 'stu', '333-44-5555', '1234567897'),
+(8, 'vwx', '666-77-8888', '1234567898'),
+(9, 'kbc', '999-00-1111', '1234567899'),
+(10, 'xyz', '222-33-4444', '1234567890');
+
+SELECT EmployeeName FROM Employee;
 
 -- 3. Create table Department (DepartmentID,DepartmentName,EmpID) fields
 -- • All columns must have a constraint not null.
