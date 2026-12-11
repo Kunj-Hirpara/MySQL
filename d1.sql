@@ -7,6 +7,27 @@
 -- • Email must have a default constraint value ‘abc@gmail.com’.
 -- • Apply check constraint on Age having age greater than 18.
 
+CREATE TABLE Student (
+    Id INT NOT NULL PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) NOT NULL DEFAULT 'abc@gmail.com',
+    Age INT NOT NULL CHECK(Age > 18),
+    MobileNo VARCHAR(15) NOT NULL
+);
+
+INSERT INTO Student (Id, Name, Email, Age, MobileNo) VALUES
+(1, 'abc', 'abc1@gmail.com', 19, '1234567891'),
+(2, 'def', 'def@gmail.com', 20, '1234567892'),
+(3, 'ghi', 'ghi@gmail.com', 25, '1234567893'),
+(4, 'jkl', 'jkl@gmail.com', 22, '1234567894'),
+(5, 'mno', 'mno@gmail.com', 30, '1234567895'),
+(6, 'pqr', 'pqr@gmail.com', 45, '1234567896'),
+(7, 'stu', 'stu@gmail.com', 33, '1234567897'),
+(8, 'vwx', 'vwx@gmail.com', 23, '1234567898'),
+(9, 'kbc', 'kbc@gmail.com', 20, '1234567899'),
+(10, 'xyz', 'xyz@gmail.com', 21, '1234567890');
+
+SELECT Name, Age FROM Student;
 
 
 -- 2. Create table Employee (EmployeeID, EmployeeName, EmpSSN, EmpMobile) fiels
