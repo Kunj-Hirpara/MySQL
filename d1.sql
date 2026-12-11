@@ -67,26 +67,26 @@
 -- • EmployeeID should be treated as foreign key.
 -- • DepartmentName must have a default constraint value ‘IT’.
 
-CREATE TABLE Department (
-    DepartmentID INT NOT NULL PRIMARY KEY,
-    DepartmentName VARCHAR(100) NOT NULL DEFAULT 'IT',
-    EmpID INT NOT NULL,
-    FOREIGN KEY (EmpID) REFERENCES Employee(EmployeeID)
-);
+-- CREATE TABLE Department (
+--     DepartmentID INT NOT NULL PRIMARY KEY,
+--     DepartmentName VARCHAR(100) NOT NULL DEFAULT 'IT',
+--     EmpID INT NOT NULL,
+--     FOREIGN KEY (EmpID) REFERENCES Employee(EmployeeID)
+-- );
 
-INSERT INTO Department (DepartmentID, DepartmentName, EmpID) VALUES
-(1, 'HR', 1),
-(2, 'Finance', 2),
-(3, 'Marketing', 3),
-(4, 'Sales', 4),
-(5, 'IT', 5),
-(6, 'Operations', 6),
-(7, 'Legal', 7),
-(8, 'Research', 8),
-(9, 'Development', 9),
-(10, 'Support', 10);
+-- INSERT INTO Department (DepartmentID, DepartmentName, EmpID) VALUES
+-- (1, 'HR', 1),
+-- (2, 'Finance', 2),
+-- (3, 'Marketing', 3),
+-- (4, 'Sales', 4),
+-- (5, 'IT', 5),
+-- (6, 'Operations', 6),
+-- (7, 'Legal', 7),
+-- (8, 'Research', 8),
+-- (9, 'Development', 9),
+-- (10, 'Support', 10);
 
-SELECT * FROM Department;
+-- SELECT * FROM Department;
 
 -- 4. Create table Courses (CourseID, CourseName, SID) fields
 -- • All columns must have a constraint not null except SID.
@@ -95,3 +95,29 @@ SELECT * FROM Department;
 -- • Display all columns.
 -- • SID should be treated as a foreign key take reference from Student table.
 -- • CourseName must have a default constraint value ‘iMCA’.
+
+CREATE TABLE Courses (
+    CourseID INT NOT NULL PRIMARY KEY,
+    CourseName VARCHAR(100) NOT NULL DEFAULT 'iMCA',
+    SID INT,
+    FOREIGN KEY (SID) REFERENCES Student(Id)
+);
+
+INSERT INTO Courses (CourseID, CourseName, SID) VALUES
+(1, 'Mathematics', 1),
+(2, 'Physics', 2),
+(3, 'Chemistry', 3),
+(4, 'Biology', 4),
+(5, 'Computer Science', 5),
+(6, 'English', 6),
+(7, 'History', 7),
+(8, 'Geography', 8),
+(9, 'Economics', 9),
+(10, 'Political Science', 10),
+(11, 'Philosophy', NULL),
+(12, 'Sociology', NULL),
+(13, 'Psychology', NULL),
+(14, 'Art', NULL),
+(15, 'Music', NULL);
+
+SELECT * FROM Courses;
