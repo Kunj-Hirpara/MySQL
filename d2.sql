@@ -96,24 +96,24 @@
 -- • Update SubName from ‘DBMS’ to ‘SQL’ having CollegeName ‘FCAIT’.
 -- • Apply Default constraint on CollageName column whose default value will be ‘FCAIT’.
 
-CREATE TABLE Subjects (
-    SId INT NOT NULL PRIMARY KEY,
-    SubName VARCHAR(50) NOT NULL UNIQUE,
-    CollegeName VARCHAR(100) NOT NULL DEFAULT 'FCAIT'
-);
+-- CREATE TABLE Subjects (
+--     SId INT NOT NULL PRIMARY KEY,
+--     SubName VARCHAR(50) NOT NULL UNIQUE,
+--     CollegeName VARCHAR(100) NOT NULL DEFAULT 'FCAIT'
+-- );
 
-INSERT INTO Subjects VALUES
-(1, 'DBMS', 'FCAIT'),
-(2, 'Python', 'GLS UNIVERSITY'),
-(3, 'Java', 'FCAIT'),
-(4, 'Networking', 'GLS UNIVERSITY'),
-(5, 'Cyber Security', 'FCAIT');
+-- INSERT INTO Subjects VALUES
+-- (1, 'DBMS', 'FCAIT'),
+-- (2, 'Python', 'GLS UNIVERSITY'),
+-- (3, 'Java', 'FCAIT'),
+-- (4, 'Networking', 'GLS UNIVERSITY'),
+-- (5, 'Cyber Security', 'FCAIT');
 
-UPDATE Subjects
-SET SubName = 'SQL'
-WHERE SubName = 'DBMS' AND CollegeName = 'FCAIT';
+-- UPDATE Subjects
+-- SET SubName = 'SQL'
+-- WHERE SubName = 'DBMS' AND CollegeName = 'FCAIT';
 
-SELECT * FROM Subjects;
+-- SELECT * FROM Subjects;
 
 -- 5. Create a table named Course having(CId, CourseName, Sid,UName) columns.
 -- • Insert 5 records in a table.
@@ -121,3 +121,27 @@ SELECT * FROM Subjects;
 -- • Apply UNIQUE constraint on CourseName.
 -- • Update CourseName from ‘MCA’ to ‘IMCA’ whose Uname is ‘GLS UNIVERSITY’.
 -- • Delete Course details who UName is ‘XYZ UNIVERSITY’.
+
+CREATE TABLE Course (
+    CId INT NOT NULL PRIMARY KEY,
+    CourseName VARCHAR(50) NOT NULL UNIQUE,
+    Sid INT NOT NULL,
+    UName VARCHAR(100) NOT NULL,
+    FOREIGN KEY (Sid) REFERENCES Subjects(SId)
+);
+
+INSERT INTO Course VALUES
+(1, 'MCA', 1, 'GLS UNIVERSITY'),
+(2, 'BCA', 2, 'XYZ UNIVERSITY'),
+(3, 'BBA', 3, 'GLS UNIVERSITY'),
+(4, 'MBA', 4, 'XYZ UNIVERSITY'),
+(5, 'BSc IT', 5, 'GLS UNIVERSITY');
+
+UPDATE Course
+SET CourseName = 'IMCA'
+WHERE CourseName = 'MCA' AND UName = 'GLS UNIVERSITY';
+
+DELETE FROM Course
+WHERE UName = 'XYZ UNIVERSITY';
+
+SELECT * FROM Course;
