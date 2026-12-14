@@ -36,29 +36,29 @@
 -- • Update Student course name from ‘BCA’ to ‘iMCA’ whose Sname is ‘Rahul’.
 -- • Delete student details whose course name is ‘BCA’.
 
-CREATE TABLE Students (
-    Id INT NOT NULL,
-    Sname VARCHAR(50) NOT NULL,
-    Sage INT NOT NULL CHECK (Sage < 5),
-    Scourse VARCHAR(50) NOT NULL,
-    PRIMARY KEY (Id)
-);
+-- CREATE TABLE Students (
+--     Id INT NOT NULL,
+--     Sname VARCHAR(50) NOT NULL,
+--     Sage INT NOT NULL CHECK (Sage < 5),
+--     Scourse VARCHAR(50) NOT NULL,
+--     PRIMARY KEY (Id)
+-- );
 
-INSERT INTO Students VALUES
-(1, 'Rahul', 3, 'BCA'),
-(2, 'Amit', 4, 'BCA'),
-(3, 'Priya', 2, 'MCA'),
-(4, 'Neha', 1, 'BCA'),
-(5, 'Karan', 4, 'iMCA');
+-- INSERT INTO Students VALUES
+-- (1, 'Rahul', 3, 'BCA'),
+-- (2, 'Amit', 4, 'BCA'),
+-- (3, 'Priya', 2, 'MCA'),
+-- (4, 'Neha', 1, 'BCA'),
+-- (5, 'Karan', 4, 'iMCA');
 
-UPDATE Students
-SET Scourse = "iMCA"
-WHERE Scourse = "BCA" AND Sname = "Rahul";
+-- UPDATE Students
+-- SET Scourse = "iMCA"
+-- WHERE Scourse = "BCA" AND Sname = "Rahul";
 
-DELETE FROM Students
-WHERE Scourse = "BCA";
+-- DELETE FROM Students
+-- WHERE Scourse = "BCA";
 
-SELECT * FROM Students;
+-- SELECT * FROM Students;
 
 -- 3. Create a table named Motorcycles having(MId,Mname,Mtype) columns.
 -- • Insert 5 records in a table.
@@ -67,6 +67,27 @@ SELECT * FROM Students;
 -- • Update Mtype value from 2 wheeler to 4 wheeler whose Mname will be ‘Cars’.
 -- • Delete Motorcycles details having Mtype ‘three wheeler’.
 
+-- CREATE TABLE Motorcycles (
+--     MId INT NOT NULL PRIMARY KEY,
+--     Mname VARCHAR(50) NOT NULL,
+--     Mtype VARCHAR(50) NOT NULL DEFAULT 'two wheeler'
+-- );
+
+-- INSERT INTO Motorcycles VALUES
+-- (1, 'Honda', 'two wheeler'),
+-- (2, 'Hyundai', 'four wheeler'),
+-- (3, 'Bajaj', 'two wheeler'),
+-- (4, 'Auto', 'three wheeler'),
+-- (5, 'Tata', 'four wheeler');
+
+-- UPDATE Motorcycles
+-- SET Mtype = '4 wheeler'
+-- WHERE Mtype = '2 wheeler' AND Mname = 'Cars';
+
+-- DELETE FROM Motorcycles
+-- WHERE Mtype = 'three wheeler';
+
+-- SELECT * FROM Motorcycles;
 
 -- 4. Create a table named Subjects having(SId, SubName, CollageName) columns.
 -- • Insert 5 records in a table.
