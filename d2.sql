@@ -5,6 +5,29 @@
 -- • Update Salary of employee from 15000 to 30000 whose age is greater than 30.
 -- • Delete employee details having age less than 18.
 
+CREATE TABLE Employees (
+    Id INT NOT NULL PRIMARY KEY,
+    Fname VARCHAR(100) NOT NULL,
+    Lname VARCHAR(100) NOT NULL,
+    Age INT NOT NULL,
+    Salary DECIMAL(10, 2) NOT NULL
+);
+
+INSERT INTO Employees (Id, Fname, Lname, Age, Salary) VALUES
+(1, 'John', 'Doe', 25, 20000.00),
+(2, 'Jane', 'Smith', 32, 25000.00),
+(3, 'Michael', 'Johnson', 28, 22000.00),
+(4, 'Emily', 'Davis', 35, 30000.00),
+(5, 'David', 'Wilson', 40, 35000.00);
+
+UPDATE Employees
+SET Salary = 30000.00
+WHERE Salary = 15000.00 AND Age > 30;
+
+DELETE FROM Employees
+WHERE Age < 18;
+
+SELECT * FROM Employees;
 
 -- 2. Create a table named Students having (Id,Sname,Sage,Scourse) columns.
 -- • Insert 5 records in a table.
