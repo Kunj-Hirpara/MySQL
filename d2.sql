@@ -96,6 +96,24 @@
 -- • Update SubName from ‘DBMS’ to ‘SQL’ having CollegeName ‘FCAIT’.
 -- • Apply Default constraint on CollageName column whose default value will be ‘FCAIT’.
 
+CREATE TABLE Subjects (
+    SId INT NOT NULL PRIMARY KEY,
+    SubName VARCHAR(50) NOT NULL UNIQUE,
+    CollegeName VARCHAR(100) NOT NULL DEFAULT 'FCAIT'
+);
+
+INSERT INTO Subjects VALUES
+(1, 'DBMS', 'FCAIT'),
+(2, 'Python', 'GLS UNIVERSITY'),
+(3, 'Java', 'FCAIT'),
+(4, 'Networking', 'GLS UNIVERSITY'),
+(5, 'Cyber Security', 'FCAIT');
+
+UPDATE Subjects
+SET SubName = 'SQL'
+WHERE SubName = 'DBMS' AND CollegeName = 'FCAIT';
+
+SELECT * FROM Subjects;
 
 -- 5. Create a table named Course having(CId, CourseName, Sid,UName) columns.
 -- • Insert 5 records in a table.
