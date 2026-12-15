@@ -6,7 +6,39 @@
 -- • Update the grade of the student with StudentID 3 to 'B'.
 -- • Delete all records of students who are younger than 20.
 
+CREATE TABLE Student1 (
+    StudentId INT NOT NULL PRIMARY KEY,
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
+    Age INT NOT NULL,
+    Grade CHAR(1) NOT NULL,
+    GPA DECIMAL(3, 2) NOT NULL
+);
 
+INSERT INTO Student1 VALUES
+(1, 'John', 'Doe', 19, 'A', 3.8),
+(2, 'Jane', 'Smith', 20, 'B', 3.2),
+(3, 'Michael', 'Johnson', 18, 'C', 2.9),
+(4, 'Emily', 'Davis', 21, 'A', 3.9),
+(5, 'William', 'Brown', 22, 'B', 3.5);
+
+SELECT * FROM Student1
+WHERE Age >= 18;
+
+SELECT * FROM Student1
+WHERE LastName = "Smith";
+
+SELECT * FROM Student1
+WHERE GPA >= 3.5;
+
+UPDATE Student1
+SET Grade = "B"
+WHERE StudentId = 3;
+
+DELETE FROM Student1
+WHERE Age < 20;
+
+SELECT * FROM Student1;
 
 -- 2. Create a table named Students having(STUDENTID, FirstName, LastName, MathScore1, 
 -- MathScore2) columns.
