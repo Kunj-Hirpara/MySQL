@@ -109,7 +109,40 @@
 -- • Delete all records of employees who work in the 'Sales' department and have less than 5 years of
 -- service.
 
+CREATE TABLE EmployeeData (
+    EmployeeId INT NOT NULL PRIMARY KEY,
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
+    Department VARCHAR(50) NOT NULL,
+    Salary DECIMAL(10, 2) NOT NULL,
+    YearsOfService INT NOT NULL
+);
 
+INSERT INTO EmployeeData VALUES
+(1, 'John', 'Doe', 'Finance', 60000.00, 8),
+(2, 'Jane', 'Smith', 'Human Resources', 45000.00, 5),
+(3, 'Michael', 'Johnson', 'IT', 70000.00, 12),
+(4, 'Emily', 'Davis', 'Sales', 35000.00, 3),
+(5, 'William', 'Brown', 'Finance', 55000.00, 15);
+
+SELECT * FROM EmployeeData
+WHERE Department = 'Finance' AND Salary > 50000;
+
+SELECT * FROM EmployeeData
+WHERE Department = 'Human Resources' OR Department = 'IT';
+-- WHERE Department IN ('Human Resources', 'IT');
+
+SELECT * FROM EmployeeData
+WHERE Salary < 40000 OR YearsOfService > 10;
+
+UPDATE EmployeeData
+SET Department = 'Marketing'
+WHERE EmployeeId = 3 AND Salary > 60000;
+
+DELETE FROM EmployeeData
+WHERE Department = 'Sales' AND YearsOfService < 5;
+
+SELECT * FROM EmployeeData;
 
 -- 4. Create table named Product Inventory having (ProductID, ProductName, Category, Price, StockQuantity, 
 -- Manufacturer) columns
