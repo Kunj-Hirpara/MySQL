@@ -6,39 +6,39 @@
 -- • Update the grade of the student with StudentID 3 to 'B'.
 -- • Delete all records of students who are younger than 20.
 
-CREATE TABLE Student1 (
-    StudentId INT NOT NULL PRIMARY KEY,
-    FirstName VARCHAR(50) NOT NULL,
-    LastName VARCHAR(50) NOT NULL,
-    Age INT NOT NULL,
-    Grade CHAR(1) NOT NULL,
-    GPA DECIMAL(3, 2) NOT NULL
-);
+-- CREATE TABLE Student1 (
+--     StudentId INT NOT NULL PRIMARY KEY,
+--     FirstName VARCHAR(50) NOT NULL,
+--     LastName VARCHAR(50) NOT NULL,
+--     Age INT NOT NULL,
+--     Grade CHAR(1) NOT NULL,
+--     GPA DECIMAL(3, 2) NOT NULL
+-- );
 
-INSERT INTO Student1 VALUES
-(1, 'John', 'Doe', 19, 'A', 3.8),
-(2, 'Jane', 'Smith', 20, 'B', 3.2),
-(3, 'Michael', 'Johnson', 18, 'C', 2.9),
-(4, 'Emily', 'Davis', 21, 'A', 3.9),
-(5, 'William', 'Brown', 22, 'B', 3.5);
+-- INSERT INTO Student1 VALUES
+-- (1, 'John', 'Doe', 19, 'A', 3.8),
+-- (2, 'Jane', 'Smith', 20, 'B', 3.2),
+-- (3, 'Michael', 'Johnson', 18, 'C', 2.9),
+-- (4, 'Emily', 'Davis', 21, 'A', 3.9),
+-- (5, 'William', 'Brown', 22, 'B', 3.5);
 
-SELECT * FROM Student1
-WHERE Age >= 18;
+-- SELECT * FROM Student1
+-- WHERE Age >= 18;
 
-SELECT * FROM Student1
-WHERE LastName = "Smith";
+-- SELECT * FROM Student1
+-- WHERE LastName = "Smith";
 
-SELECT * FROM Student1
-WHERE GPA >= 3.5;
+-- SELECT * FROM Student1
+-- WHERE GPA >= 3.5;
 
-UPDATE Student1
-SET Grade = "B"
-WHERE StudentId = 3;
+-- UPDATE Student1
+-- SET Grade = "B"
+-- WHERE StudentId = 3;
 
-DELETE FROM Student1
-WHERE Age < 20;
+-- DELETE FROM Student1
+-- WHERE Age < 20;
 
-SELECT * FROM Student1;
+-- SELECT * FROM Student1;
 
 -- 2. Create a table named Students having(STUDENTID, FirstName, LastName, MathScore1, 
 -- MathScore2) columns.
@@ -52,7 +52,49 @@ SELECT * FROM Student1;
 -- each student.
 -- • Delete all records of students who have a total math score (MathTotal) less than 120.
 
+-- CREATE TABLE MathScores (
+--     StudentId INT NOT NULL PRIMARY KEY,
+--     FirstName VARCHAR(50) NOT NULL,
+--     LastName VARCHAR(50) NOT NULL,
+--     MathScore1 INT NOT NULL,
+--     MathScore2 INT NOT NULL
+-- );
 
+-- INSERT INTO MathScores VALUES
+-- (1, 'John', 'Doe', 60, 70),
+-- (2, 'Jane', 'Smith', 80, 90),
+-- (3, 'Michael', 'Johnson', 50, 60),
+-- (4, 'Emily', 'Davis', 90, 95),
+-- (5, 'William', 'Brown', 70, 75);
+
+-- ALTER TABLE MathScores
+-- ADD MathTotal INT DEFAULT 0;
+
+-- UPDATE MathScores
+-- SET MathTotal = MathScore1 + MathScore2;
+
+-- ALTER TABLE MathScores
+-- ADD MathAverage DECIMAL(5, 2) DEFAULT 0;
+
+-- UPDATE MathScores
+-- SET MathAverage = (MathScore1 + MathScore2) / 2;
+
+-- UPDATE MathScores
+-- SET MathScore2 = MathScore2 * 2
+-- WHERE StudentId = 3;
+
+-- ALTER TABLE MathScores
+-- ADD MathScoreDifference INT DEFAULT 0;
+
+-- UPDATE MathScores
+-- SET MathScoreDifference = MathScore1 - MathScore2;
+
+-- SELECT * FROM MathScores;
+
+-- DELETE FROM MathScores
+-- WHERE MathTotal < 120;
+
+-- SELECT * FROM MathScores;
 
 -- 3. Create a table named EmployeeData having(EmployeeID,FirstName,LastName,Department,Salary, 
 -- YearsOfService) columns.
