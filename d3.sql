@@ -1,0 +1,144 @@
+-- 1. Create a table named Students having(StudentID, FirstName, LastName, Age, Grade, GPA) columns.
+-- • Insert at least 5 records into the Students table with different values for each column.
+-- • Retrieve all students who are 18 years old or older.
+-- • Retrieve students whose last name is 'Smith'.
+-- • Retrieve students who have a GPA greater than or equal to 3.5.
+-- • Update the grade of the student with StudentID 3 to 'B'.
+-- • Delete all records of students who are younger than 20.
+
+
+
+-- 2. Create a table named Students having(STUDENTID, FirstName, LastName, MathScore1, 
+-- MathScore2) columns.
+-- • Insert at least 5 records into the MathScores table with different values for each column.
+-- • Calculate the total math score (MathTotal) for each student by adding MathScore1 and 
+-- MathScore2.
+-- • Calculate the average math score (MathAverage) for each student using the formula: 
+-- MathAverage = (MathScore1 + MathScore2) / 2.
+-- • Update the MathScore2 for the student with StudentID 3 to double its current value.
+-- • Calculate the difference (MathScoreDifference) between MathScore1 and MathScore2 for 
+-- each student.
+-- • Delete all records of students who have a total math score (MathTotal) less than 120.
+
+
+
+-- 3. Create a table named EmployeeData having(EmployeeID,FirstName,LastName,Department,Salary, 
+-- YearsOfService) columns.
+-- • Insert at least 5 records into the EmployeeData table with different values for each column.
+-- • Retrieve all employees who work in the 'Finance' department and have a salary greater than 
+-- 50,000.
+-- • Retrieve employees who work in either the 'Human Resources' department or the 'IT' 
+-- department.
+-- • Retrieve employees who have either a salary less than $40,000 or more than 10 years of service.
+-- • Update the department for the employee with EmployeeID 3 to 'Marketing' if their salary is 
+-- greater than $60,000.
+-- • Delete all records of employees who work in the 'Sales' department and have less than 5 years of
+-- service.
+
+
+
+-- 4. Create table named Product Inventory having (ProductID, ProductName, Category, Price, StockQuantity, 
+-- Manufacturer) columns
+-- • Insert at least 5 records into the ProductInventory table with different values for each column.
+-- • Retrieve products whose prices are between $20 and $50.
+-- • Retrieve products that belong to the category 'Electronics' and have a stock quantity greater than 
+-- 10.
+-- • Retrieve products where the manufacturer is not specified (NULL).
+-- • Retrieve products with names that start with the letter 'S'.
+-- • Update the stock quantity for products with ProductID in (2, 4, 5) to 100.
+-- • Delete all records of products whose category is either 'Clothing' or 'Toys'.
+
+
+
+-- 5. Create a table named SalesData having (TransactionID, ProductID, Quantity, UnitPrice, Discount) columns.
+-- • Insert at least 10 records into the SalesData table with different values for each column.
+-- • Calculate the total sales amount for each transaction using the formula: TotalAmount = 
+-- Quantity * (UnitPrice – Discount).
+-- • Retrieve the product that has the highest total sales amount across all transactions.
+-- • Calculate the average quantity sold per transaction.
+-- • Retrieve the total number of transactions.
+-- • Calculate the sum of all discounts applied in the sales data.
+-- • Retrieve the products with more than 20 transactions.
+
+
+
+-- 6.  Create a table named Employees having(EmployeeID, FirstName, LastName, Salary, HireDate) 
+-- columns and another table named Projects having(ProjectID, ProjectName, StartDate, EndDate, Status) 
+-- columns.
+-- • Insert at least 5 records into the Employees table and 3 records into the Projects table.
+-- • Calculate a new column in the Employees table named AnnualSalary, which represents the 
+-- annual salary for each employee. The formula is: AnnualSalary = Salary * 12.
+-- • Create a view named ActiveProjects that includes projects with a 'Status' of 'In Progress' or 
+-- 'Pending'. Use logical operators to filter the records.
+-- • Calculate the total number of employees hired before the year 2020.
+-- • Create a view named HighSalaryEmployees that includes employees with a salary greater than 
+-- $60,000.
+-- • Retrieve the projects that have not started yet (where StartDate is NULL).
+-- • Calculate the average salary of employees who were hired in the year 2022.
+
+
+
+-- 7.  Create a table named ProducCatalog having(ProductID, ProductName, Category, UnitPrice, 
+-- StockQuantity, LastUpdated) columns.
+-- • Insert at least 8 records into the ProductCatalog table with different values for each column.
+-- • Calculate a new column in the ProductCatalog table named InventoryValue, which represents 
+-- the total value of the product in stock. The formula is: InventoryValue = UnitPrice * 
+-- StockQuantity.
+-- • Use a logical operator to retrieve products that belong to either the 'Electronics' category or have
+-- a stock quantity greater than 50.
+-- • Update the LastUpdated timestamp for the product with ProductID 3 to the current date and 
+-- time.
+-- • Retrieve products that have not been updated in the last 30 days.
+-- • Calculate the average unit price for products in the 'Clothing' category.
+
+
+
+-- 8. Create a table named Authors having(AuthorID, AuthorName,BirthYear,Nationality) columns and 
+-- another table named Books having(BookID, Title, PublicationYear, Genre, AuthorID) columns.
+-- • Insert at least 6 records into the Authors table and 8 records into the Books table with different 
+-- values for each column.
+-- • Calculate a new column in the Books table named AgeOfAuthorAtPublication, which 
+-- represents the age of the author when the book was published. The formula is: 
+-- AgeOfAuthorAtPublication = PublicationYear – BirthYear.
+-- • Use a logical operator to retrieve books in the 'Mystery' genre published after the year 2000.
+-- • Update the Nationality of the author with AuthorID 3 to 'Canadian'.
+-- • Create a view named YoungAuthors that includes authors who were born after the year 1980.
+-- • Retrieve authors and their books where the author's nationality is 'Canadian' or the book genre is
+-- 'Science Fiction'.
+-- • Calculate the average age of authors at the time of publication for books in the 'Fantasy' genre.
+
+
+
+-- 9. Create a table named Students having(StudentID, FirstName, LastName, BirthYear, Major) columns 
+-- and another table named Courses having(CourseID, CourseName, Department, Instructor, CreditHours) 
+-- columns.
+-- • Insert at least 7 records into the Students table and 5 records into the Courses table with 
+-- different values for each column.
+-- • Calculate a new column in the Students table named Age, which represents the current age of 
+-- the student. The formula is: Age = YEAR(CURDATE()) - BirthYear.
+-- • Use a logical operator to retrieve students who are majoring in 'Computer Science' and were 
+-- born after the year 2000.
+-- • Update the Instructor of the course with CourseID 3 to 'Dr. Johnson'.
+-- • Create a new column in the Students table named CourseCount. Use a subquery to calculate the
+-- number of courses each student is enrolled in.
+-- • Retrieve courses offered by 'Dr. Johnson' in the 'Computer Science' department.
+-- • Calculate the average number of credit hours for courses in the 'Mathematics' department.
+
+
+
+-- 10. Create a table named Employees having(EmployeeID, FirstName, LastName, Position, HireDate) 
+-- columns , another table named Projects having(ProjectId, ProjectName, StartDate, EndDate, Status) 
+-- another table named Assignments having(AssignmentID, EmployeeID, ProjectID, HoursWorked, 
+-- AssignmentDate) columns.
+-- • Insert at least 5 records into the Employees table, 4 records into the Projects table, and 10 
+-- records into the Assignments table with different values for each column.
+-- • Calculate a new column in the Assignments table named Cost, which represents the cost of 
+-- each assignment. Assume an hourly rate of $25. The formula is: Cost = HoursWorked * 25.
+-- • Update the Status of the project with ProjectID 2 to 'Completed'.
+-- • Use a logical operator to retrieve employees who hold the position of 'Software Engineer' and 
+-- were hired after the year 2019.
+-- • Create a new column in the Assignments table named CompletionStatus. Use a CASE 
+-- statement to set the value of CompletionStatus to 'On Track' if AssignmentDate is before the 
+-- EndDate of the associated project, and 'Delayed' otherwise.
+-- • Retrieve assignments where the completion status is 'Delayed'.
+-- • Calculate the average hours worked per assignment.
