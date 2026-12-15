@@ -109,53 +109,87 @@
 -- • Delete all records of employees who work in the 'Sales' department and have less than 5 years of
 -- service.
 
-CREATE TABLE EmployeeData (
-    EmployeeId INT NOT NULL PRIMARY KEY,
-    FirstName VARCHAR(50) NOT NULL,
-    LastName VARCHAR(50) NOT NULL,
-    Department VARCHAR(50) NOT NULL,
-    Salary DECIMAL(10, 2) NOT NULL,
-    YearsOfService INT NOT NULL
-);
+-- CREATE TABLE EmployeeData (
+--     EmployeeId INT NOT NULL PRIMARY KEY,
+--     FirstName VARCHAR(50) NOT NULL,
+--     LastName VARCHAR(50) NOT NULL,
+--     Department VARCHAR(50) NOT NULL,
+--     Salary DECIMAL(10, 2) NOT NULL,
+--     YearsOfService INT NOT NULL
+-- );
 
-INSERT INTO EmployeeData VALUES
-(1, 'John', 'Doe', 'Finance', 60000.00, 8),
-(2, 'Jane', 'Smith', 'Human Resources', 45000.00, 5),
-(3, 'Michael', 'Johnson', 'IT', 70000.00, 12),
-(4, 'Emily', 'Davis', 'Sales', 35000.00, 3),
-(5, 'William', 'Brown', 'Finance', 55000.00, 15);
+-- INSERT INTO EmployeeData VALUES
+-- (1, 'John', 'Doe', 'Finance', 60000.00, 8),
+-- (2, 'Jane', 'Smith', 'Human Resources', 45000.00, 5),
+-- (3, 'Michael', 'Johnson', 'IT', 70000.00, 12),
+-- (4, 'Emily', 'Davis', 'Sales', 35000.00, 3),
+-- (5, 'William', 'Brown', 'Finance', 55000.00, 15);
 
-SELECT * FROM EmployeeData
-WHERE Department = 'Finance' AND Salary > 50000;
+-- SELECT * FROM EmployeeData
+-- WHERE Department = 'Finance' AND Salary > 50000;
 
-SELECT * FROM EmployeeData
-WHERE Department = 'Human Resources' OR Department = 'IT';
--- WHERE Department IN ('Human Resources', 'IT');
+-- SELECT * FROM EmployeeData
+-- WHERE Department = 'Human Resources' OR Department = 'IT';
+-- -- WHERE Department IN ('Human Resources', 'IT');
 
-SELECT * FROM EmployeeData
-WHERE Salary < 40000 OR YearsOfService > 10;
+-- SELECT * FROM EmployeeData
+-- WHERE Salary < 40000 OR YearsOfService > 10;
 
-UPDATE EmployeeData
-SET Department = 'Marketing'
-WHERE EmployeeId = 3 AND Salary > 60000;
+-- UPDATE EmployeeData
+-- SET Department = 'Marketing'
+-- WHERE EmployeeId = 3 AND Salary > 60000;
 
-DELETE FROM EmployeeData
-WHERE Department = 'Sales' AND YearsOfService < 5;
+-- DELETE FROM EmployeeData
+-- WHERE Department = 'Sales' AND YearsOfService < 5;
 
-SELECT * FROM EmployeeData;
+-- SELECT * FROM EmployeeData;
 
 -- 4. Create table named Product Inventory having (ProductID, ProductName, Category, Price, StockQuantity, 
 -- Manufacturer) columns
 -- • Insert at least 5 records into the ProductInventory table with different values for each column.
 -- • Retrieve products whose prices are between $20 and $50.
--- • Retrieve products that belong to the category 'Electronics' and have a stock quantity greater than 
--- 10.
+-- • Retrieve products that belong to the category 'Electronics' and have a stock quantity greater than 10.
 -- • Retrieve products where the manufacturer is not specified (NULL).
 -- • Retrieve products with names that start with the letter 'S'.
 -- • Update the stock quantity for products with ProductID in (2, 4, 5) to 100.
 -- • Delete all records of products whose category is either 'Clothing' or 'Toys'.
 
+CREATE TABLE ProductInventory (
+    ProductId INT NOT NULL PRIMARY KEY,
+    ProductName VARCHAR(100) NOT NULL,
+    Category VARCHAR(50) NOT NULL,
+    Price DECIMAL(10, 2) NOT NULL,
+    StockQuantity INT NOT NULL,
+    Manufacturer VARCHAR(100)
+);
 
+INSERT INTO ProductInventory VALUES
+(1, 'Smartphone', 'Electronics', 299.99, 50, 'TechCorp'),
+(2, 'Laptop', 'Electronics', 799.99, 30, 'CompTech'),
+(3, 'T-shirt', 'Clothing', 19.99, 100, NULL),
+(4, 'Headphones', 'Electronics', 49.99, 20, 'SoundWave'),
+(5, 'Action Figure', 'Toys', 14.99, 200, NULL);
+
+SELECT * FROM ProductInventory
+WHERE Price BETWEEN 20 AND 50;
+
+SELECT * FROM ProductInventory
+WHERE Category = 'Electronics' AND StockQuantity > 10;
+
+SELECT * FROM ProductInventory
+WHERE Manufacturer IS NULL;
+
+SELECT * FROM ProductInventory
+WHERE ProductName LIKE 'S%';
+
+UPDATE ProductInventory
+SET StockQuantity = 100
+WHERE ProductId IN (2, 4, 5);
+
+DELETE FROM ProductInventory
+WHERE Category IN ('Clothing', 'Toys');
+
+SELECT * FROM ProductInventory;
 
 -- 5. Create a table named SalesData having (TransactionID, ProductID, Quantity, UnitPrice, Discount) columns.
 -- • Insert at least 10 records into the SalesData table with different values for each column.
