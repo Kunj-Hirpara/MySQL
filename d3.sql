@@ -154,42 +154,42 @@
 -- • Update the stock quantity for products with ProductID in (2, 4, 5) to 100.
 -- • Delete all records of products whose category is either 'Clothing' or 'Toys'.
 
-CREATE TABLE ProductInventory (
-    ProductId INT NOT NULL PRIMARY KEY,
-    ProductName VARCHAR(100) NOT NULL,
-    Category VARCHAR(50) NOT NULL,
-    Price DECIMAL(10, 2) NOT NULL,
-    StockQuantity INT NOT NULL,
-    Manufacturer VARCHAR(100)
-);
+-- CREATE TABLE ProductInventory (
+--     ProductId INT NOT NULL PRIMARY KEY,
+--     ProductName VARCHAR(100) NOT NULL,
+--     Category VARCHAR(50) NOT NULL,
+--     Price DECIMAL(10, 2) NOT NULL,
+--     StockQuantity INT NOT NULL,
+--     Manufacturer VARCHAR(100)
+-- );
 
-INSERT INTO ProductInventory VALUES
-(1, 'Smartphone', 'Electronics', 299.99, 50, 'TechCorp'),
-(2, 'Laptop', 'Electronics', 799.99, 30, 'CompTech'),
-(3, 'T-shirt', 'Clothing', 19.99, 100, NULL),
-(4, 'Headphones', 'Electronics', 49.99, 20, 'SoundWave'),
-(5, 'Action Figure', 'Toys', 14.99, 200, NULL);
+-- INSERT INTO ProductInventory VALUES
+-- (1, 'Smartphone', 'Electronics', 299.99, 50, 'TechCorp'),
+-- (2, 'Laptop', 'Electronics', 799.99, 30, 'CompTech'),
+-- (3, 'T-shirt', 'Clothing', 19.99, 100, NULL),
+-- (4, 'Headphones', 'Electronics', 49.99, 20, 'SoundWave'),
+-- (5, 'Action Figure', 'Toys', 14.99, 200, NULL);
 
-SELECT * FROM ProductInventory
-WHERE Price BETWEEN 20 AND 50;
+-- SELECT * FROM ProductInventory
+-- WHERE Price BETWEEN 20 AND 50;
 
-SELECT * FROM ProductInventory
-WHERE Category = 'Electronics' AND StockQuantity > 10;
+-- SELECT * FROM ProductInventory
+-- WHERE Category = 'Electronics' AND StockQuantity > 10;
 
-SELECT * FROM ProductInventory
-WHERE Manufacturer IS NULL;
+-- SELECT * FROM ProductInventory
+-- WHERE Manufacturer IS NULL;
 
-SELECT * FROM ProductInventory
-WHERE ProductName LIKE 'S%';
+-- SELECT * FROM ProductInventory
+-- WHERE ProductName LIKE 'S%';
 
-UPDATE ProductInventory
-SET StockQuantity = 100
-WHERE ProductId IN (2, 4, 5);
+-- UPDATE ProductInventory
+-- SET StockQuantity = 100
+-- WHERE ProductId IN (2, 4, 5);
 
-DELETE FROM ProductInventory
-WHERE Category IN ('Clothing', 'Toys');
+-- DELETE FROM ProductInventory
+-- WHERE Category IN ('Clothing', 'Toys');
 
-SELECT * FROM ProductInventory;
+-- SELECT * FROM ProductInventory;
 
 -- 5. Create a table named SalesData having (TransactionID, ProductID, Quantity, UnitPrice, Discount) columns.
 -- • Insert at least 10 records into the SalesData table with different values for each column.
@@ -201,7 +201,48 @@ SELECT * FROM ProductInventory;
 -- • Calculate the sum of all discounts applied in the sales data.
 -- • Retrieve the products with more than 20 transactions.
 
+CREATE TABLE SalesData (
+    TransactionId INT NOT NULL PRIMARY KEY,
+    ProductId INT NOT NULL,
+    Quantity INT NOT NULL,
+    UnitPrice DECIMAL(10, 2) NOT NULL,
+    Discount DECIMAL(10, 2) NOT NULL
+);
 
+INSERT INTO SalesData VALUES
+(1, 1, 5, 20.00, 2.00),
+(2, 2, 10, 15.00, 1.50),
+(3, 3, 8, 30.00, 3.00),
+(4, 4, 12, 25.00, 2.50),
+(5, 5, 6, 18.00, 1.80),
+(6, 1, 7, 20.00, 2.00),
+(7, 2, 9, 15.00, 1.50),
+(8, 3, 11, 30.00, 3.00),
+(9, 4, 4, 25.00, 2.50),
+(10, 5, 15, 18.00, 1.80);
+
+ALTER TABLE SalesData
+ADD TotalAmount DECIMAL(10, 2) DEFAULT 0;
+
+UPDATE SalesData
+SET TotalAmount = Quantity * (Unitprice - Discount);
+
+SELECT MAX(TotalAmount) AS HighestTotalSales
+FROM SalesData;
+
+SELECT AVG(Quantity) AS AverageQuantitySold
+FROM SalesData;
+
+SELECT COUNT(*) AS TotalTransactions
+FROM SalesData;
+
+SELECT SUM(Discount) AS TotalDiscounts
+FROM SalesData;
+
+SELECT ProductId, COUNT(*) AS TransactionCount
+FROM SalesData
+GROUP BY ProductId
+HAVING COUNT(*) > 20;
 
 -- 6.  Create a table named Employees having(EmployeeID, FirstName, LastName, Salary, HireDate) 
 -- columns and another table named Projects having(ProjectID, ProjectName, StartDate, EndDate, Status) 
