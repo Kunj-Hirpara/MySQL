@@ -382,70 +382,70 @@
 -- 'Science Fiction'.
 -- • Calculate the average age of authors at the time of publication for books in the 'Fantasy' genre.
 
-CREATE TABLE Authors (
-    AuthorId INT NOT NULL PRIMARY KEY,
-    AuthorName VARCHAR(100) NOT NULL,
-    BirthYear INT NOT NULL,
-    Nationality VARCHAR(50) NOT NULL
-);
+-- CREATE TABLE Authors (
+--     AuthorId INT NOT NULL PRIMARY KEY,
+--     AuthorName VARCHAR(100) NOT NULL,
+--     BirthYear INT NOT NULL,
+--     Nationality VARCHAR(50) NOT NULL
+-- );
 
-INSERT INTO Authors VALUES
-(1, 'Agatha Christie', 1890, 'British'),
-(2, 'J.K. Rowling', 1965, 'British'),
-(3, 'Stephen King', 1947, 'American'),
-(4, 'George R.R. Martin', 1948, 'American'),
-(5, 'Isaac Asimov', 1920, 'American'),
-(6, 'Neil Gaiman', 1960, 'British');
+-- INSERT INTO Authors VALUES
+-- (1, 'Agatha Christie', 1890, 'British'),
+-- (2, 'J.K. Rowling', 1965, 'British'),
+-- (3, 'Stephen King', 1947, 'American'),
+-- (4, 'George R.R. Martin', 1948, 'American'),
+-- (5, 'Isaac Asimov', 1920, 'American'),
+-- (6, 'Neil Gaiman', 1960, 'British');
 
-CREATE TABLE Books (
-    BookId INT NOT NULL PRIMARY KEY,
-    Title VARCHAR(200) NOT NULL,
-    PublicationYear INT NOT NULL,
-    Genre VARCHAR(50) NOT NULL,
-    AuthorId INT NOT NULL,
-    FOREIGN KEY (AuthorId) REFERENCES Authors(AuthorId)
-);
+-- CREATE TABLE Books (
+--     BookId INT NOT NULL PRIMARY KEY,
+--     Title VARCHAR(200) NOT NULL,
+--     PublicationYear INT NOT NULL,
+--     Genre VARCHAR(50) NOT NULL,
+--     AuthorId INT NOT NULL,
+--     FOREIGN KEY (AuthorId) REFERENCES Authors(AuthorId)
+-- );
 
-INSERT INTO Books VALUES
-(1, 'Murder on the Orient Express', 1934, 'Mystery', 1),
-(2, 'Harry Potter and the Sorcerer''s Stone', 1997, 'Fantasy', 2),
-(3, 'The Shining', 1977, 'Horror', 3),
-(4, 'A Game of Thrones', 1996, 'Fantasy', 4),
-(5, 'Foundation', 1951, 'Science Fiction', 5),
-(6, 'American Gods', 2001, 'Fantasy', 6),
-(7, 'The Casual Vacancy', 2012, 'Drama', 2),
-(8, 'Carrie', 1974, 'Horror', 3);
+-- INSERT INTO Books VALUES
+-- (1, 'Murder on the Orient Express', 1934, 'Mystery', 1),
+-- (2, 'Harry Potter and the Sorcerer''s Stone', 1997, 'Fantasy', 2),
+-- (3, 'The Shining', 1977, 'Horror', 3),
+-- (4, 'A Game of Thrones', 1996, 'Fantasy', 4),
+-- (5, 'Foundation', 1951, 'Science Fiction', 5),
+-- (6, 'American Gods', 2001, 'Fantasy', 6),
+-- (7, 'The Casual Vacancy', 2012, 'Drama', 2),
+-- (8, 'Carrie', 1974, 'Horror', 3);
 
-ALTER TABLE Books
-ADD AgeOfAuthor INT;
+-- ALTER TABLE Books
+-- ADD AgeOfAuthor INT;
 
-UPDATE Books B
-JOIN Authors A ON B.AuthorId = A.AuthorId
-SET B.AgeOfAuthor = B.PublicationYear - A.BirthYear;
+-- UPDATE Books B
+-- JOIN Authors A ON B.AuthorId = A.AuthorId
+-- SET B.AgeOfAuthor = B.PublicationYear - A.BirthYear;
 
-SELECT * FROM Books
-WHERE Genre = 'Mystery' AND PublicationYear > 2000;
+-- SELECT * FROM Books
+-- WHERE Genre = 'Mystery' AND PublicationYear > 2000;
 
-UPDATE Authors
-SET Nationality = 'Canadian'
-WHERE AuthorId = 3;
+-- UPDATE Authors
+-- SET Nationality = 'Canadian'
+-- WHERE AuthorId = 3;
 
-CREATE VIEW YoungAuthors AS
-SELECT * FROM Authors
-WHERE BirthYear > 1980;
+-- CREATE VIEW YoungAuthors AS
+-- SELECT * FROM Authors
+-- WHERE BirthYear > 1980;
 
-SELECT * FROM YoungAuthors;
+-- SELECT * FROM YoungAuthors;
 
-SELECT A.AuthorName, A.Nationality,
-       B.Title, B.Genre
-FROM Authors A
-JOIN Books B ON A.AuthorId = B.AuthorId
-WHERE A.Nationality = 'Canadian'
-OR B.Genre = 'Science Fiction';
+-- SELECT A.AuthorName, A.Nationality,
+--        B.Title, B.Genre
+-- FROM Authors A
+-- JOIN Books B ON A.AuthorId = B.AuthorId
+-- WHERE A.Nationality = 'Canadian'
+-- OR B.Genre = 'Science Fiction';
 
-SELECT AVG(AgeOfAuthor) AS AverageAge
-FROM Books
-WHERE Genre = 'Fantasy';
+-- SELECT AVG(AgeOfAuthor) AS AverageAge
+-- FROM Books
+-- WHERE Genre = 'Fantasy';
 
 -- 9. Create a table named Students having(StudentID, FirstName, LastName, BirthYear, Major) columns 
 -- and another table named Courses having(CourseID, CourseName, Department, Instructor, CreditHours) 
