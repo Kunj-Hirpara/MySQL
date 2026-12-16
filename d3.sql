@@ -329,44 +329,44 @@
 -- • Retrieve products that have not been updated in the last 30 days.
 -- • Calculate the average unit price for products in the 'Clothing' category.
 
-CREATE TABLE ProductCatalog (
-    ProductId INT NOT NULL PRIMARY KEY,
-    ProductName VARCHAR(100) NOT NULL,
-    Category VARCHAR(50) NOT NULL,
-    UnitPrice DECIMAL(10, 2) NOT NULL,
-    StockQuantity INT NOT NULL,
-    LastUpdated DATETIME
-);
+-- CREATE TABLE ProductCatalog (
+--     ProductId INT NOT NULL PRIMARY KEY,
+--     ProductName VARCHAR(100) NOT NULL,
+--     Category VARCHAR(50) NOT NULL,
+--     UnitPrice DECIMAL(10, 2) NOT NULL,
+--     StockQuantity INT NOT NULL,
+--     LastUpdated DATETIME
+-- );
 
-INSERT INTO ProductCatalog VALUES
-(1, 'Smartphone', 'Electronics', 299.99, 50, '2024-05-01 10:00:00'),
-(2, 'Laptop', 'Electronics', 799.99, 30, '2024-05-02 11:00:00'),
-(3, 'T-shirt', 'Clothing', 19.99, 100, '2024-04-15 09:30:00'),
-(4, 'Headphones', 'Electronics', 49.99, 20, '2024-05-03 14:00:00'),
-(5, 'Action Figure', 'Toys', 14.99, 200, '2024-04-20 08:45:00'),
-(6, 'Jeans', 'Clothing', 39.99, 60, '2024-05-04 12:15:00'),
-(7, 'Blender', 'Home Appliances', 59.99, 40, '2024-05-05 13:30:00'),
-(8, 'Sneakers', 'Clothing', 89.99, 80, '2024-04-25 15:45:00');
+-- INSERT INTO ProductCatalog VALUES
+-- (1, 'Smartphone', 'Electronics', 299.99, 50, '2024-05-01 10:00:00'),
+-- (2, 'Laptop', 'Electronics', 799.99, 30, '2024-05-02 11:00:00'),
+-- (3, 'T-shirt', 'Clothing', 19.99, 100, '2024-04-15 09:30:00'),
+-- (4, 'Headphones', 'Electronics', 49.99, 20, '2024-05-03 14:00:00'),
+-- (5, 'Action Figure', 'Toys', 14.99, 200, '2024-04-20 08:45:00'),
+-- (6, 'Jeans', 'Clothing', 39.99, 60, '2024-05-04 12:15:00'),
+-- (7, 'Blender', 'Home Appliances', 59.99, 40, '2024-05-05 13:30:00'),
+-- (8, 'Sneakers', 'Clothing', 89.99, 80, '2024-04-25 15:45:00');
 
-ALTER TABLE ProductCatalog
-ADD InventoryValue DECIMAL(10, 2) DEFAULT 0;
+-- ALTER TABLE ProductCatalog
+-- ADD InventoryValue DECIMAL(10, 2) DEFAULT 0;
 
-UPDATE ProductCatalog
-SET InventoryValue = UnitPrice * StockQuantity;
+-- UPDATE ProductCatalog
+-- SET InventoryValue = UnitPrice * StockQuantity;
 
-SELECT * FROM ProductCatalog
-WHERE Category = 'Electronics' OR StockQuantity > 50;
+-- SELECT * FROM ProductCatalog
+-- WHERE Category = 'Electronics' OR StockQuantity > 50;
 
-UPDATE ProductCatalog
-SET LastUpdated = NOW()
-WHERE ProductId = 3;
+-- UPDATE ProductCatalog
+-- SET LastUpdated = NOW()
+-- WHERE ProductId = 3;
 
-SELECT * FROM ProductCatalog
-WHERE LastUpdated < NOW() - INTERVAL 30 DAY;
+-- SELECT * FROM ProductCatalog
+-- WHERE LastUpdated < NOW() - INTERVAL 30 DAY;
 
-SELECT AVG(UnitPrice) AS AverageUnitPriceClothing
-FROM ProductCatalog
-WHERE Category = 'Clothing';
+-- SELECT AVG(UnitPrice) AS AverageUnitPriceClothing
+-- FROM ProductCatalog
+-- WHERE Category = 'Clothing';
 
 -- 8. Create a table named Authors having(AuthorID, AuthorName,BirthYear,Nationality) columns and 
 -- another table named Books having(BookID, Title, PublicationYear, Genre, AuthorID) columns.
@@ -382,7 +382,70 @@ WHERE Category = 'Clothing';
 -- 'Science Fiction'.
 -- • Calculate the average age of authors at the time of publication for books in the 'Fantasy' genre.
 
+CREATE TABLE Authors (
+    AuthorId INT NOT NULL PRIMARY KEY,
+    AuthorName VARCHAR(100) NOT NULL,
+    BirthYear INT NOT NULL,
+    Nationality VARCHAR(50) NOT NULL
+);
 
+INSERT INTO Authors VALUES
+(1, 'Agatha Christie', 1890, 'British'),
+(2, 'J.K. Rowling', 1965, 'British'),
+(3, 'Stephen King', 1947, 'American'),
+(4, 'George R.R. Martin', 1948, 'American'),
+(5, 'Isaac Asimov', 1920, 'American'),
+(6, 'Neil Gaiman', 1960, 'British');
+
+CREATE TABLE Books (
+    BookId INT NOT NULL PRIMARY KEY,
+    Title VARCHAR(200) NOT NULL,
+    PublicationYear INT NOT NULL,
+    Genre VARCHAR(50) NOT NULL,
+    AuthorId INT NOT NULL,
+    FOREIGN KEY (AuthorId) REFERENCES Authors(AuthorId)
+);
+
+INSERT INTO Books VALUES
+(1, 'Murder on the Orient Express', 1934, 'Mystery', 1),
+(2, 'Harry Potter and the Sorcerer''s Stone', 1997, 'Fantasy', 2),
+(3, 'The Shining', 1977, 'Horror', 3),
+(4, 'A Game of Thrones', 1996, 'Fantasy', 4),
+(5, 'Foundation', 1951, 'Science Fiction', 5),
+(6, 'American Gods', 2001, 'Fantasy', 6),
+(7, 'The Casual Vacancy', 2012, 'Drama', 2),
+(8, 'Carrie', 1974, 'Horror', 3);
+
+ALTER TABLE Books
+ADD AgeOfAuthor INT;
+
+UPDATE Books B
+JOIN Authors A ON B.AuthorId = A.AuthorId
+SET B.AgeOfAuthor = B.PublicationYear - A.BirthYear;
+
+SELECT * FROM Books
+WHERE Genre = 'Mystery' AND PublicationYear > 2000;
+
+UPDATE Authors
+SET Nationality = 'Canadian'
+WHERE AuthorId = 3;
+
+CREATE VIEW YoungAuthors AS
+SELECT * FROM Authors
+WHERE BirthYear > 1980;
+
+SELECT * FROM YoungAuthors;
+
+SELECT A.AuthorName, A.Nationality,
+       B.Title, B.Genre
+FROM Authors A
+JOIN Books B ON A.AuthorId = B.AuthorId
+WHERE A.Nationality = 'Canadian'
+OR B.Genre = 'Science Fiction';
+
+SELECT AVG(AgeOfAuthor) AS AverageAge
+FROM Books
+WHERE Genre = 'Fantasy';
 
 -- 9. Create a table named Students having(StudentID, FirstName, LastName, BirthYear, Major) columns 
 -- and another table named Courses having(CourseID, CourseName, Department, Instructor, CreditHours) 
