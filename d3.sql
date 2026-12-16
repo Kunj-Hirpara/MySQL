@@ -258,63 +258,63 @@
 -- • Retrieve the projects that have not started yet (where StartDate is NULL).
 -- • Calculate the average salary of employees who were hired in the year 2022.
 
-CREATE TABLE Employee1 (
-    EmployeeId INT NOT NULL PRIMARY KEY,
-    FirstName VARCHAR(50) NOT NULL,
-    LastName VARCHAR(50) NOT NULL,
-    Salary DECIMAL(10, 2) NOT NULL,
-    HireDate DATE NOT NULL
-);
+-- CREATE TABLE Employee1 (
+--     EmployeeId INT NOT NULL PRIMARY KEY,
+--     FirstName VARCHAR(50) NOT NULL,
+--     LastName VARCHAR(50) NOT NULL,
+--     Salary DECIMAL(10, 2) NOT NULL,
+--     HireDate DATE NOT NULL
+-- );
 
-INSERT INTO Employee1 VALUES
-(1, 'John', 'Doe', 5000.00, '2019-05-15'),
-(2, 'Jane', 'Smith', 7000.00, '2021-03-10'),
-(3, 'Michael', 'Johnson', 6000.00, '2020-08-20'),
-(4, 'Emily', 'Davis', 8000.00, '2022-01-05'),
-(5, 'William', 'Brown', 5500.00, '2018-11-30');
+-- INSERT INTO Employee1 VALUES
+-- (1, 'John', 'Doe', 5000.00, '2019-05-15'),
+-- (2, 'Jane', 'Smith', 7000.00, '2021-03-10'),
+-- (3, 'Michael', 'Johnson', 6000.00, '2020-08-20'),
+-- (4, 'Emily', 'Davis', 8000.00, '2022-01-05'),
+-- (5, 'William', 'Brown', 5500.00, '2018-11-30');
 
-CREATE TABLE Projects (
-    ProjectId INT NOT NULL PRIMARY KEY,
-    ProjectName VARCHAR(100) NOT NULL,
-    StartDate DATE,
-    EndDate DATE,
-    Status VARCHAR(50) NOT NULL
-);
+-- CREATE TABLE Projects (
+--     ProjectId INT NOT NULL PRIMARY KEY,
+--     ProjectName VARCHAR(100) NOT NULL,
+--     StartDate DATE,
+--     EndDate DATE,
+--     Status VARCHAR(50) NOT NULL
+-- );
 
-INSERT INTO Projects VALUES
-(1, 'Project A', '2022-01-01', '2022-06-30', 'Completed'),
-(2, 'Project B', NULL, NULL, 'Pending'),
-(3, 'Project C', '2022-03-15', NULL, 'In Progress');
+-- INSERT INTO Projects VALUES
+-- (1, 'Project A', '2022-01-01', '2022-06-30', 'Completed'),
+-- (2, 'Project B', NULL, NULL, 'Pending'),
+-- (3, 'Project C', '2022-03-15', NULL, 'In Progress');
 
-ALTER TABLE Employee1
-ADD AnnualSalary DECIMAL(10, 2) DEFAULT 0;
+-- ALTER TABLE Employee1
+-- ADD AnnualSalary DECIMAL(10, 2) DEFAULT 0;
 
-UPDATE Employee1
-SET AnnualSalary = Salary * 12;
+-- UPDATE Employee1
+-- SET AnnualSalary = Salary * 12;
 
-CREATE VIEW ActiveProjects AS
-SELECT * From Projects
-WHERE Status IN ('In Progress', 'Pending');
+-- CREATE VIEW ActiveProjects AS
+-- SELECT * From Projects
+-- WHERE Status IN ('In Progress', 'Pending');
 
-SELECT * FROM ActiveProjects;
+-- SELECT * FROM ActiveProjects;
 
-SELECT COUNT(*) AS EmployeesHiredBefore2020
-FROM Employee1
-WHERE HireDate < '2020-01-01';
--- WHERE YEAR(HireDate) < 2020;
+-- SELECT COUNT(*) AS EmployeesHiredBefore2020
+-- FROM Employee1
+-- WHERE HireDate < '2020-01-01';
+-- -- WHERE YEAR(HireDate) < 2020;
 
-CREATE VIEW HighSalaryEmployees AS
-SELECT * FROM Employee1
-WHERE Salary > 6000;
+-- CREATE VIEW HighSalaryEmployees AS
+-- SELECT * FROM Employee1
+-- WHERE Salary > 6000;
 
-SELECT * FROM HighSalaryEmployees;
+-- SELECT * FROM HighSalaryEmployees;
 
-SELECT * FROM Projects
-WHERE StartDate IS NULL;
+-- SELECT * FROM Projects
+-- WHERE StartDate IS NULL;
 
-SELECT AVG(Salary) AS AverageSalary2022
-FROM Employee1
-WHERE YEAR(HireDate) = 2022;
+-- SELECT AVG(Salary) AS AverageSalary2022
+-- FROM Employee1
+-- WHERE YEAR(HireDate) = 2022;
 
 -- 7.  Create a table named ProducCatalog having(ProductID, ProductName, Category, UnitPrice, 
 -- StockQuantity, LastUpdated) columns.
