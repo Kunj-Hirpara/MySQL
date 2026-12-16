@@ -329,7 +329,44 @@
 -- • Retrieve products that have not been updated in the last 30 days.
 -- • Calculate the average unit price for products in the 'Clothing' category.
 
+CREATE TABLE ProductCatalog (
+    ProductId INT NOT NULL PRIMARY KEY,
+    ProductName VARCHAR(100) NOT NULL,
+    Category VARCHAR(50) NOT NULL,
+    UnitPrice DECIMAL(10, 2) NOT NULL,
+    StockQuantity INT NOT NULL,
+    LastUpdated DATETIME
+);
 
+INSERT INTO ProductCatalog VALUES
+(1, 'Smartphone', 'Electronics', 299.99, 50, '2024-05-01 10:00:00'),
+(2, 'Laptop', 'Electronics', 799.99, 30, '2024-05-02 11:00:00'),
+(3, 'T-shirt', 'Clothing', 19.99, 100, '2024-04-15 09:30:00'),
+(4, 'Headphones', 'Electronics', 49.99, 20, '2024-05-03 14:00:00'),
+(5, 'Action Figure', 'Toys', 14.99, 200, '2024-04-20 08:45:00'),
+(6, 'Jeans', 'Clothing', 39.99, 60, '2024-05-04 12:15:00'),
+(7, 'Blender', 'Home Appliances', 59.99, 40, '2024-05-05 13:30:00'),
+(8, 'Sneakers', 'Clothing', 89.99, 80, '2024-04-25 15:45:00');
+
+ALTER TABLE ProductCatalog
+ADD InventoryValue DECIMAL(10, 2) DEFAULT 0;
+
+UPDATE ProductCatalog
+SET InventoryValue = UnitPrice * StockQuantity;
+
+SELECT * FROM ProductCatalog
+WHERE Category = 'Electronics' OR StockQuantity > 50;
+
+UPDATE ProductCatalog
+SET LastUpdated = NOW()
+WHERE ProductId = 3;
+
+SELECT * FROM ProductCatalog
+WHERE LastUpdated < NOW() - INTERVAL 30 DAY;
+
+SELECT AVG(UnitPrice) AS AverageUnitPriceClothing
+FROM ProductCatalog
+WHERE Category = 'Clothing';
 
 -- 8. Create a table named Authors having(AuthorID, AuthorName,BirthYear,Nationality) columns and 
 -- another table named Books having(BookID, Title, PublicationYear, Genre, AuthorID) columns.
