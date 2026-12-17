@@ -462,7 +462,68 @@
 -- • Retrieve courses offered by 'Dr. Johnson' in the 'Computer Science' department.
 -- • Calculate the average number of credit hours for courses in the 'Mathematics' department.
 
+CREATE TABLE Student2 (
+    StudentId INT NOT NULL PRIMARY KEY,
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
+    BirthYear INT NOT NULL,
+    Major VARCHAR(50) NOT NULL
+);
 
+INSERT INTO Student2 VALUES
+(1, 'John', 'Doe', 2001, 'Computer Science'),
+(2, 'Jane', 'Smith', 1999, 'Mathematics'),
+(3, 'Michael', 'Johnson', 2002, 'Physics'),
+(4, 'Emily', 'Davis', 2000, 'Computer Science'),
+(5, 'William', 'Brown', 1998, 'Chemistry'),
+(6, 'Olivia', 'Wilson', 2003, 'Biology'),
+(7, 'James', 'Taylor', 2001, 'Computer Science');
+
+CREATE TABLE Coursess (
+    CourseId INT NOT NULL PRIMARY KEY,
+    CourseName VARCHAR(100) NOT NULL,
+    Department VARCHAR(50) NOT NULL,
+    Instructor VARCHAR(50) NOT NULL,
+    CreditHours INT NOT NULL
+);
+
+INSERT INTO Coursess VALUES
+(1, 'Introduction to Programming', 'Computer Science', 'Dr. Smith', 3),
+(2, 'Calculus I', 'Mathematics', 'Dr. Johnson', 4),
+(3, 'Physics I', 'Physics', 'Dr. Brown', 4),
+(4, 'Data Structures', 'Computer Science', 'Dr. Lee', 3),
+(5, 'Organic Chemistry', 'Chemistry', 'Dr. Davis', 4);
+
+ALTER TABLE Student2
+ADD Age INT;
+
+UPDATE Student2
+SET Age = YEAR(CURDATE()) - BirthYear;
+
+SELECT * FROM Student2
+WHERE Major = 'Computer Science' AND BirthYear > 2000;
+
+UPDATE Coursess
+SET Instructor = 'Dr. Johnson'
+WHERE CourseId = 3;
+
+ALTER TABLE Student2
+ADD CourseCount INT;
+
+UPDATE Student2 S
+SET CourseCount = (
+    SELECT COUNT(*) FROM Coursess C
+    WHERE C.Department = S.Major
+);
+
+SELECT * FROM Student2;
+
+SELECT * FROM Coursess
+WHERE Instructor = 'Dr. Johnson' AND Department = 'Computer Science';
+
+SELECT AVG(CreditHours) AS AverageCreditHours
+FROM Coursess
+WHERE Department = 'Mathematics';
 
 -- 10. Create a table named Employees having(EmployeeID, FirstName, LastName, Position, HireDate) 
 -- columns , another table named Projects having(ProjectId, ProjectName, StartDate, EndDate, Status) 
