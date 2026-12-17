@@ -462,68 +462,68 @@
 -- • Retrieve courses offered by 'Dr. Johnson' in the 'Computer Science' department.
 -- • Calculate the average number of credit hours for courses in the 'Mathematics' department.
 
-CREATE TABLE Student2 (
-    StudentId INT NOT NULL PRIMARY KEY,
-    FirstName VARCHAR(50) NOT NULL,
-    LastName VARCHAR(50) NOT NULL,
-    BirthYear INT NOT NULL,
-    Major VARCHAR(50) NOT NULL
-);
+-- CREATE TABLE Student2 (
+--     StudentId INT NOT NULL PRIMARY KEY,
+--     FirstName VARCHAR(50) NOT NULL,
+--     LastName VARCHAR(50) NOT NULL,
+--     BirthYear INT NOT NULL,
+--     Major VARCHAR(50) NOT NULL
+-- );
 
-INSERT INTO Student2 VALUES
-(1, 'John', 'Doe', 2001, 'Computer Science'),
-(2, 'Jane', 'Smith', 1999, 'Mathematics'),
-(3, 'Michael', 'Johnson', 2002, 'Physics'),
-(4, 'Emily', 'Davis', 2000, 'Computer Science'),
-(5, 'William', 'Brown', 1998, 'Chemistry'),
-(6, 'Olivia', 'Wilson', 2003, 'Biology'),
-(7, 'James', 'Taylor', 2001, 'Computer Science');
+-- INSERT INTO Student2 VALUES
+-- (1, 'John', 'Doe', 2001, 'Computer Science'),
+-- (2, 'Jane', 'Smith', 1999, 'Mathematics'),
+-- (3, 'Michael', 'Johnson', 2002, 'Physics'),
+-- (4, 'Emily', 'Davis', 2000, 'Computer Science'),
+-- (5, 'William', 'Brown', 1998, 'Chemistry'),
+-- (6, 'Olivia', 'Wilson', 2003, 'Biology'),
+-- (7, 'James', 'Taylor', 2001, 'Computer Science');
 
-CREATE TABLE Coursess (
-    CourseId INT NOT NULL PRIMARY KEY,
-    CourseName VARCHAR(100) NOT NULL,
-    Department VARCHAR(50) NOT NULL,
-    Instructor VARCHAR(50) NOT NULL,
-    CreditHours INT NOT NULL
-);
+-- CREATE TABLE Coursess (
+--     CourseId INT NOT NULL PRIMARY KEY,
+--     CourseName VARCHAR(100) NOT NULL,
+--     Department VARCHAR(50) NOT NULL,
+--     Instructor VARCHAR(50) NOT NULL,
+--     CreditHours INT NOT NULL
+-- );
 
-INSERT INTO Coursess VALUES
-(1, 'Introduction to Programming', 'Computer Science', 'Dr. Smith', 3),
-(2, 'Calculus I', 'Mathematics', 'Dr. Johnson', 4),
-(3, 'Physics I', 'Physics', 'Dr. Brown', 4),
-(4, 'Data Structures', 'Computer Science', 'Dr. Lee', 3),
-(5, 'Organic Chemistry', 'Chemistry', 'Dr. Davis', 4);
+-- INSERT INTO Coursess VALUES
+-- (1, 'Introduction to Programming', 'Computer Science', 'Dr. Smith', 3),
+-- (2, 'Calculus I', 'Mathematics', 'Dr. Johnson', 4),
+-- (3, 'Physics I', 'Physics', 'Dr. Brown', 4),
+-- (4, 'Data Structures', 'Computer Science', 'Dr. Lee', 3),
+-- (5, 'Organic Chemistry', 'Chemistry', 'Dr. Davis', 4);
 
-ALTER TABLE Student2
-ADD Age INT;
+-- ALTER TABLE Student2
+-- ADD Age INT;
 
-UPDATE Student2
-SET Age = YEAR(CURDATE()) - BirthYear;
+-- UPDATE Student2
+-- SET Age = YEAR(CURDATE()) - BirthYear;
 
-SELECT * FROM Student2
-WHERE Major = 'Computer Science' AND BirthYear > 2000;
+-- SELECT * FROM Student2
+-- WHERE Major = 'Computer Science' AND BirthYear > 2000;
 
-UPDATE Coursess
-SET Instructor = 'Dr. Johnson'
-WHERE CourseId = 3;
+-- UPDATE Coursess
+-- SET Instructor = 'Dr. Johnson'
+-- WHERE CourseId = 3;
 
-ALTER TABLE Student2
-ADD CourseCount INT;
+-- ALTER TABLE Student2
+-- ADD CourseCount INT;
 
-UPDATE Student2 S
-SET CourseCount = (
-    SELECT COUNT(*) FROM Coursess C
-    WHERE C.Department = S.Major
-);
+-- UPDATE Student2 S
+-- SET CourseCount = (
+--     SELECT COUNT(*) FROM Coursess C
+--     WHERE C.Department = S.Major
+-- );
 
-SELECT * FROM Student2;
+-- SELECT * FROM Student2;
 
-SELECT * FROM Coursess
-WHERE Instructor = 'Dr. Johnson' AND Department = 'Computer Science';
+-- SELECT * FROM Coursess
+-- WHERE Instructor = 'Dr. Johnson' AND Department = 'Computer Science';
 
-SELECT AVG(CreditHours) AS AverageCreditHours
-FROM Coursess
-WHERE Department = 'Mathematics';
+-- SELECT AVG(CreditHours) AS AverageCreditHours
+-- FROM Coursess
+-- WHERE Department = 'Mathematics';
 
 -- 10. Create a table named Employees having(EmployeeID, FirstName, LastName, Position, HireDate) 
 -- columns , another table named Projects having(ProjectId, ProjectName, StartDate, EndDate, Status) 
@@ -541,3 +541,84 @@ WHERE Department = 'Mathematics';
 -- EndDate of the associated project, and 'Delayed' otherwise.
 -- • Retrieve assignments where the completion status is 'Delayed'.
 -- • Calculate the average hours worked per assignment.
+
+CREATE TABLE Employee2 (
+    EmployeeId INT NOT NULL PRIMARY KEY,
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
+    Position VARCHAR(50) NOT NULL,
+    HireDate DATE NOT NULL
+);
+
+INSERT INTO Employee2 VALUES
+(1, 'John', 'Doe', 'Software Engineer', '2020-05-15'),
+(2, 'Jane', 'Smith', 'Project Manager', '2018-03-10'),
+(3, 'Michael', 'Johnson', 'Software Engineer', '2021-08-20'),
+(4, 'Emily', 'Davis', 'Business Analyst', '2019-01-05'),
+(5, 'William', 'Brown', 'Software Engineer', '2022-11-30');
+
+CREATE TABLE Projects1 (
+    ProjectId INT NOT NULL PRIMARY KEY,
+    ProjectName VARCHAR(100) NOT NULL,
+    StartDate DATE NOT NULL,
+    EndDate DATE NOT NULL,
+    Status VARCHAR(50) NOT NULL
+);
+
+INSERT INTO Projects1 VALUES
+(1, 'Project A', '2022-01-01', '2022-06-30', 'Completed'),
+(2, 'Project B', '2022-02-15', '2022-08-15', 'In Progress'),
+(3, 'Project C', '2022-03-15', '2022-09-15', 'Pending'),
+(4, 'Project D', '2022-04-01', '2022-10-01', 'In Progress');
+
+CREATE TABLE Assignments (
+    AssignmentId INT NOT NULL PRIMARY KEY,
+    EmployeeId INT NOT NULL,
+    ProjectId INT NOT NULL,
+    HoursWorked INT NOT NULL,
+    AssignmentDate DATE NOT NULL,
+    FOREIGN KEY (EmployeeId) REFERENCES Employee2(EmployeeId),
+    FOREIGN KEY (ProjectId) REFERENCES Projects1(ProjectId)
+);
+
+INSERT INTO Assignments VALUES
+(1, 1, 1, 40, '2022-01-10'),
+(2, 2, 2, 35, '2022-02-20'),
+(3, 3, 3, 45, '2022-03-25'),
+(4, 4, 4, 30, '2022-04-05'),
+(5, 5, 1, 50, '2022-05-15'),
+(6, 1, 2, 25, '2022-06-10'),
+(7, 2, 3, 20, '2022-07-20'),
+(8, 3, 4, 55, '2022-08-25'),
+(9, 4, 1, 60, '2022-09-05'),
+(10, 5, 2, 70, '2022-10-15');
+
+ALTER TABLE Assignments
+ADD Cost DECIMAL(10, 2) DEFAULT 0;
+
+UPDATE Assignments
+SET Cost = HoursWorked * 25;
+
+UPDATE Projects1
+SET Status = 'Completed'
+WHERE ProjectId = 2;
+
+SELECT * FROM Employee2
+WHERE Position = 'Software Engineer' AND HireDate > '2019-01-01';
+
+ALTER TABLE Assignments
+ADD CompletionStatus VARCHAR(20);
+
+UPDATE Assignments A
+JOIN Projects1 P 
+ON A.ProjectId = P.ProjectId
+SET A.CompletionStatus = CASE 
+    WHEN A.AssignmentDate < P.EndDate THEN 'On Track'
+    ELSE 'Delayed'
+END;
+
+SELECT * FROM Assignments
+WHERE CompletionStatus = 'Delayed';
+
+SELECT AVG(HoursWorked) AS AverageHoursWorked
+FROM Assignments;
