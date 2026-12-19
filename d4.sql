@@ -42,3 +42,97 @@
 -- with the current date and time.
 -- • Perform a query to retrieve the project names, start dates, and end dates along with the 
 -- corresponding employee's first name and last name who is assigned to each project.
+
+
+-- 3. Create a table named Products to store information about products. Include the following 
+-- columns:
+-- • ProductID (integer, primary key)
+-- • ProductName (varchar)
+-- • Category (varchar)
+-- • UnitPrice (decimal)
+-- • StockQuantity (integer)
+-- • SupplierID (integer, foreign key referencing Suppliers.SupplierID)
+-- • Insert at least 4 records into the Products table with different values for each column.
+-- • Add a new column named DiscountPercentage (decimal) to the Products table.
+-- • Update the DiscountPercentage column for the existing records with appropriate 
+-- discount values.
+-- • Create a table named Suppliers to store information about product suppliers. Include 
+-- the following columns:
+-- • SupplierID (integer, primary key)
+-- • SupplierName (varchar)
+-- • ContactName (varchar)
+-- • ContactEmail (varchar)
+-- • Insert at least 3 records into the Suppliers table with different values for each column.
+-- • Add a foreign key constraint on the SupplierID column in the Products table, 
+-- referencing the SupplierID column in the Suppliers table.
+-- • Create a new column named TotalValue (decimal) in the Products table. Calculate 
+-- the total value of each product in stock, considering both the unit price and the stock 
+-- quantity.
+-- • Update the UnitPrice for products with a DiscountPercentage greater than 0.1 to
+-- reflect the discounted price.
+-- • Perform a query to retrieve the product names, categories, and total values for all products, 
+-- along with the corresponding supplier's name and contact email.
+
+
+-- 4. Create a table named Employees to store information about employees. Include the following 
+-- columns:
+-- • EmployeeID (integer, primary key)
+-- • FirstName (varchar)
+-- • LastName (varchar)
+-- • Department (varchar)
+-- • HireDate (date)
+-- • Insert at least 5 records into the Employees table with different values for each column.
+-- • Add a new column named Salary (decimal) to the Employees table.
+-- • Update the Salary column for the existing records with appropriate salary values.
+-- • Create a table named TrainingPrograms to store information about training sessions. 
+-- Include the following columns:
+-- • ProgramID (integer, primary key)
+-- • ProgramName (varchar)
+-- • StartDate (date)
+-- • EndDate (date)
+-- • Instructor (varchar)
+-- • Insert at least 3 records into the TrainingPrograms table with different values for each
+-- column.
+-- • Create a new column named DepartmentFocus (varchar) in the 
+-- TrainingPrograms table.
+-- • Update the DepartmentFocus column for the existing records with the department 
+-- names the training programs are focused on.
+-- • Add a foreign key constraint on the EmployeeID column in the Employees table, 
+-- referencing the EmployeeID column in the TrainingPrograms table.
+
+
+-- 5. Create a table named Customers to store information about customers. Include the following 
+-- columns:
+-- • CustomerID (integer, primary key)
+-- • FirstName (varchar)
+-- • LastName (varchar)
+-- • Email (varchar)
+-- • Phone (varchar)
+-- • Insert at least 4 records into the Customers table with different values for each column.
+-- • Add a new column named Address (varchar) to the Customers table.
+-- • Update the Address column for the existing records with appropriate address values.
+-- • Create a table named Products to store information about products. Include the 
+-- following columns:
+-- • ProductID (integer, primary key)
+-- • ProductName (varchar)
+-- • Category (varchar)
+-- • UnitPrice (decimal)
+-- • StockQuantity (integer)
+-- • Insert at least 5 records into the Products table with different values for each column.
+-- • Add a new column named DiscountPercentage (decimal) to the Products table.
+-- • Update the DiscountPercentage column for the existing records with appropriate 
+-- discount values.
+-- • Create a table named Orders to store information about customer orders. Include the 
+-- following columns:
+-- • OrderID (integer, primary key)
+-- • CustomerID (integer, foreign key referencing Customers.CustomerID)
+-- • OrderDate (date)
+-- • TotalAmount (decimal)
+-- • Insert at least 3 records into the Orders table with different values for each column.
+-- • Add a foreign key constraint on the ProductID column in the Orders table, 
+-- referencing the ProductID column in the Products table.
+-- • Create a new column named DiscountAmount (decimal) in the Orders table. 
+-- Calculate the discount amount for each order based on the product's unit price and discount 
+-- percentage.
+-- • Perform a query to retrieve customer names, order dates, total amounts, and discount 
+-- amounts for all orders.
