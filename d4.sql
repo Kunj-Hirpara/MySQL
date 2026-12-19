@@ -1,2 +1,44 @@
--- HELLO
-SHOW TABLES;
+-- 1. Create a table named students having(StudentID, FirstName, LastName, Major) columns.
+-- • Insert at least 3 records into the Students table with different values for each column.
+-- • Change the data type of the BirthDate column in the Students table to DATE.
+-- • Add a new column named Gender (varchar) to the Students table.
+-- • Insert values into the Gender column for the existing records.
+-- • Drop the Major column from the Students table.
+-- • Add a primary key constraint on the StudentID column in the Students table.
+-- • Create a new table named Courses to store information about courses. 
+-- Include the following columns:
+-- • CourseID (integer, primary key)
+-- • CourseName (varchar)
+-- • Instructor (varchar)
+-- • StudentID (integer, foreign key referencing Students.StudentID)
+-- • Insert at least 2 records into the Courses table with different values for each column.
+-- • Perform a query to retrieve the course names and instructors for all 
+-- courses along with the corresponding student's first name and last name.
+
+
+
+-- 2. Create a table named Employees with the following columns:
+-- • EmployeeID (integer, primary key)
+-- • FirstName (varchar)
+-- • LastName (varchar)
+-- • BirthDate (date)
+-- • Department (varchar)
+-- • Insert at least 4 records into the Employees table with different values for each column.
+-- • Change the data type of the BirthDate column in the Employees table to 
+-- DATETIME.
+-- • Add a new column named Salary (decimal) to the Employees table.
+-- • Update the Salary column for the existing records with appropriate salary values.
+-- • Create a new table named Projects with the following columns:
+-- • ProjectID (integer, primary key)
+-- • ProjectName (varchar)
+-- • StartDate (date)
+-- • EndDate (date)
+-- • Status (varchar)
+-- • Insert at least 3 records into the Projects table with different values for each column.
+-- • Add a foreign key constraint on the EmployeeID column in the Employees table, 
+-- referencing the EmployeeID column in the Projects table.
+-- • Create a new column named AssignmentDate (datetime) in the Projects table.
+-- • Update the AssignmentDate column for the existing records in the Projects table 
+-- with the current date and time.
+-- • Perform a query to retrieve the project names, start dates, and end dates along with the 
+-- corresponding employee's first name and last name who is assigned to each project.
